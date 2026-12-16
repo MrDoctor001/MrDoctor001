@@ -1,85 +1,5 @@
-class Text:
-    def __init__(self, content):
-        self.content = content
-
-    def get_words(self):
-        words = []
-        current = ""
-        for ch in self.content:
-            if ch.isalpha():
-                current = current + ch.lower()
-            else:
-                if current != "":
-                    words.append(current)
-                    current = ""
-        if current != "":
-            words.append(current)
-        return words
-
-
-class Analyzer:
-    def __init__(self, words):
-        self.words = words
-
-    def word_counts(self):
-        counts = {}
-        for word in self.words:
-            if word in counts:
-                counts[word] = counts[word] + 1
-            else:
-                counts[word] = 1
-        return counts
-
-    def letter_counts(self):
-        counts = {}
-        for word in self.words:
-            for ch in word:
-                if ch in counts:
-                    counts[ch] = counts[ch] + 1
-                else:
-                    counts[ch] = 1
-        return counts
-
-    def unique_words(self):
-        unique = set()
-        for word in self.words:
-            unique.add(word)
-        return unique
-
-    def make_table(self):
-        counts = self.word_counts()
-        table = []
-        for word in counts:
-            table.append([word, counts[word]])
-        return table
-
-
-def is_palindrome(word):
-    if len(word) <= 1:
-        return True
-    if word[0] != word[len(word) - 1]:
-        return False
-    return is_palindrome(word[1:len(word) - 1])
-
-
-def find_word(words, target):
-    i = 0
-    while i < len(words):
-        if words[i] == target:
-            return i
-        i = i + 1
-    return -1
-
-
-def sort_by_count(table):
-    n = len(table)
-    for i in range(n):
-        for j in range(0, n - i - 1):
-            if table[j][1] < table[j + 1][1]:
-                table[j], table[j + 1] = table[j + 1], table[j]
-            elif table[j][1] == table[j + 1][1] and table[j][0] > table[j + 1][0]:
-                table[j], table[j + 1] = table[j + 1], table[j]
-    return table
+from text import Text
+from analyzer import Analyzer, is_palindrome, find_word, sort_by_count
 
 
 def read_file(name):
@@ -122,13 +42,14 @@ def ask_choice():
     except ValueError:
         return 0
 
-
 def need_text(text):
     if text == "":
         print("First enter or load text.")
         return False
     return True
 
+def make_analyzer(text):
+    return Analyzer(Text(text).get_words())
 
 def show_word_freq(analyzer):
     table = analyzer.make_table()
@@ -164,7 +85,6 @@ def show_palindromes(analyzer):
     for word in found:
         print(word)
 
-
 def show_longest(analyzer):
     words = analyzer.words
     if len(words) == 0:
@@ -194,7 +114,6 @@ def show_sorted(analyzer):
     check = sorted(analyzer.unique_words())
     print("Alphabetical check:", ", ".join(check))
 
-
 def show_find(analyzer):
     target = input("Word to find: ").strip().lower()
     if target == "":
@@ -205,7 +124,6 @@ def show_find(analyzer):
         print("Word not found.")
     else:
         print("Found at position", pos + 1)
-
 
 def main():
     text = ""
@@ -224,27 +142,26 @@ def main():
                 print("File loaded. Words:", len(Text(text).get_words()))
         elif choice == 3:
             if need_text(text):
-                show_word_freq(Analyzer(Text(text).get_words()))
+                show_word_freq(make_analyzer(text))
         elif choice == 4:
             if need_text(text):
-                show_letter_freq(Analyzer(Text(text).get_words()))
+                show_letter_freq(make_analyzer(text))
         elif choice == 5:
             if need_text(text):
-                show_palindromes(Analyzer(Text(text).get_words()))
+                show_palindromes(make_analyzer(text))
         elif choice == 6:
             if need_text(text):
-                show_longest(Analyzer(Text(text).get_words()))
+                show_longest(make_analyzer(text))
         elif choice == 7:
             if need_text(text):
-                show_sorted(Analyzer(Text(text).get_words()))
+                show_sorted(make_analyzer(text))
         elif choice == 8:
             if need_text(text):
-                show_find(Analyzer(Text(text).get_words()))
+                show_find(make_analyzer(text))
         elif choice == 9:
             print("Goodbye.")
             break
         else:
             print("Enter a number from 1 to 9.")
-
 
 main()
