@@ -1,0 +1,6 @@
+Anna went to the civic center.
+A man a plan a canal panama.
+Radar and level are palindromes.
+Programming is the longest word here.
+Programming appears twice in this sample.
+The civic word is also a palindrome.
